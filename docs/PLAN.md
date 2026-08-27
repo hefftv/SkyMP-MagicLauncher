@@ -143,11 +143,17 @@ Ethics: user-owned packages only; no DRM/AC bypass; do not redistribute extracte
 ## Reference sources
 
 - [hefftv/skymp-C](https://github.com/hefftv/skymp-C)  
-- [skyrim-multiplayer/skymp](https://github.com/skyrim-multiplayer/skymp) — `settingsService.ts`, `generate_client_settings.cmake`, dist layout  
-- [FRACTAL-GAME-STUDIOS/skymp-launcher](https://github.com/FRACTAL-GAME-STUDIOS/skymp-launcher) — clone/overlay Electron  
-- [vinicius3232/skymp-heavy-rp](https://github.com/vinicius3232/skymp-heavy-rp) — parity, fail-closed launcher docs  
-- [RealHartlMax/skymp-client-launcher](https://github.com/RealHartlMax/skymp-client-launcher) — Tauri + settings write  
-- [Korisss/RedHouseLauncher](https://github.com/Korisss/RedHouseLauncher) — C# reference (SKSE launch, Plugins.txt, settings path)  
+- [skyrim-multiplayer/skymp](https://github.com/skyrim-multiplayer/skymp) — settings, dist layout  
+- [DeepWiki Getting Started](https://deepwiki.com/skyrim-multiplayer/skymp/1.1-getting-started)  
+- [F02K/SkyMP-Launcher](https://github.com/F02K/SkyMP-Launcher) (Frostfall) — Directory, Vortex→MO2, Client Pack, hardlink cache  
+- [Alduinak skymp5-launcher](https://github.com/MesaIndigoRoleplay/alduinak/tree/main/skymp5-launcher) — MO2 isolate, settings + PluginsNoLoad  
+- [FRACTAL skymp-launcher](https://github.com/FRACTAL-GAME-STUDIOS/skymp-launcher)  
+- [skymp-heavy-rp](https://github.com/vinicius3232/skymp-heavy-rp)  
+- [RealHartlMax/skymp-client-launcher](https://github.com/RealHartlMax/skymp-client-launcher)  
+- [Korisss/RedHouseLauncher](https://github.com/Korisss/RedHouseLauncher)  
+
+Full hyperlink index: [research/external-links.md](research/external-links.md).  
+Wiki mirror (after enable): https://github.com/hefftv/SkyMP-MagicLauncher/wiki — see [build/wiki-publish.md](build/wiki-publish.md).  
 
 ## Next concrete steps
 
