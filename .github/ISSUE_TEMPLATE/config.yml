@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project documentation
+    url: https://github.com/hefftv/SkyMP-MagicLauncher/tree/main/docs
+    about: Plans, feature designs, and research notes
+  - name: Legal disclaimer
+    url: https://github.com/hefftv/SkyMP-MagicLauncher/blob/main/LEGAL.md
+    about: Read before filing Nexus / Discord / multiplayer issues

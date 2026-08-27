@@ -1,0 +1,50 @@
+name: Feature request
+description: Propose a feature or enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [docs/TODO.md](https://github.com/hefftv/SkyMP-MagicLauncher/blob/main/docs/TODO.md) and [docs/features/](https://github.com/hefftv/SkyMP-MagicLauncher/tree/main/docs/features) before requesting duplicates.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What user pain does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Discord OAuth
+        - Nexus
+        - Mod store / modlist
+        - Mod sequencer
+        - Load order
+        - Launcher diff / updates
+        - Installer / packaging
+        - UI
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: legal
+    attributes:
+      label: Legal
+      options:
+        - label: This does not require piracy, DRM bypass, or unauthorized asset redistribution
+          required: true

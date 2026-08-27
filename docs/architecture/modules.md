@@ -14,6 +14,12 @@ Target language: **C++20**. Build: **CMake + MSVC**. Deps: **vcpkg**.
 | `magiclauncher_settings` | Write `skymp5-client-settings.txt`, Plugins.txt |
 | `magiclauncher_launch` | Process spawn/monitor, logs |
 | `magiclauncher_import` | Parse ServerProfile JSON; ingest folder → store |
+| `magiclauncher_auth` | Discord/Master/Directory/Offline auth providers |
+| `magiclauncher_nexus` | Nexus API key + downloads into ContentStore |
+| `magiclauncher_sequencer` | Modlist → overlay plan → plugins.txt + LaunchReceipt |
+| `magiclauncher_loadorder` | server / manual / auto strategies |
+| `magiclauncher_diff` | Inventory/receipt/pack change reports |
+| `magiclauncher_support` | Bug report form, redaction, log bundles |
 | `magiclauncher_app` | UI + CLI entry (ImGui MVP or Win32) |
 | `magiclauncher_native` | Optional: isolated Win32 reparse helpers if needed |
 

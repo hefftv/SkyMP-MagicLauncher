@@ -123,10 +123,15 @@ Ethics: user-owned packages only; no DRM/AC bypass; do not redistribute extracte
 | **0** | Repo scaffold, docs, CMake skeleton, Inno stub, schema | Builds empty app + Setup.exe shell |
 | **1** | MVP: one profile, RuntimeRoot activate, write settings, launch SKSE | Steam GameRoot unchanged; game boots for one server |
 | **2** | Multi-server switch, save isolation, edition gate | Switch A↔B without reinstall |
-| **3** | ContentStore dedup + verify/repair | Shared blobs across two profiles |
-| **4** | RE pipeline stages 00–03 + import CLI | One owned ZIP → profile |
-| **5** | Updater adapters (HTTP manifests) when patterns known | Optional per-server update |
-| **6** | Polish UI + signed installer | SmartScreen-friendly release |
+| **3** | ContentStore + **mod store / modlists** + sequencer | Shared blobs; profile modlist UI/CLI |
+| **4** | Load-order modes (server / manual / auto) + launcher diff | Server order apply + inventory diff report |
+| **5** | RE pipeline stages 00–03 + import CLI | One owned ZIP → profile |
+| **6** | **Discord OAuth** + PluginsNoLoad isolation | Browser login → session write |
+| **7** | **Nexus** download into store | One mod file with hash + ToS gate |
+| **8** | Updater adapters + in-app **bug report** form | Redacted bundle + GitHub template |
+| **9** | Polish UI + signed installer | SmartScreen-friendly release |
+
+Product feature designs: [features/](features/). Legal: [../LEGAL.md](../LEGAL.md).
 
 ## Risks
 

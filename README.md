@@ -8,12 +8,16 @@ One Windows launcher install → many Skyrim RP (SkyMP) server profiles, without
 
 ## Docs
 
-Start at **[docs/README.md](docs/README.md)** — plan, research, RE pipeline, C++ vs C#, Windows installer.
+Start at **[docs/README.md](docs/README.md)** — plan, research, feature designs, RE pipeline, C++ vs C#, Windows installer.
 
 | Key docs | |
 |----------|--|
 | [docs/PLAN.md](docs/PLAN.md) | Master plan |
 | [docs/TODO.md](docs/TODO.md) | Phased tasks |
+| [docs/features/](docs/features/) | Discord, Nexus, mod store, sequencer, load order, diffs, bugs |
+| [LEGAL.md](LEGAL.md) | Disclaimer |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes |
 | [docs/build/tech-stack.md](docs/build/tech-stack.md) | **C++ preferred** (SkyMP-aligned) |
 | [docs/build/windows-installer.md](docs/build/windows-installer.md) | Inno Setup |
 

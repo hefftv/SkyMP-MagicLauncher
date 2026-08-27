@@ -1,0 +1,95 @@
+name: Bug report
+description: Something broke or behaved incorrectly
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **Strip secrets** (Discord tokens, Nexus API keys, play sessions) before submitting.
+        See [LEGAL.md](https://github.com/hefftv/SkyMP-MagicLauncher/blob/main/LEGAL.md) and [docs/features/bug-reporting.md](https://github.com/hefftv/SkyMP-MagicLauncher/blob/main/docs/features/bug-reporting.md).
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues
+          required: true
+        - label: I removed tokens/keys from logs and screenshots
+          required: true
+        - label: I understand this is unofficial software (LEGAL.md)
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MagicLauncher version
+      placeholder: "0.0.1 / commit sha"
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Skyrim edition
+      options:
+        - SE
+        - AE
+        - Unknown / other
+    validations:
+      required: true
+  - type: input
+    id: game-build
+    attributes:
+      label: Game build (if known)
+      placeholder: "1.6.1170"
+  - type: dropdown
+    id: auth-plane
+    attributes:
+      label: Auth plane
+      options:
+        - offline
+        - master-api
+        - operator
+        - directory
+        - n/a
+  - type: dropdown
+    id: load-order-mode
+    attributes:
+      label: Load-order mode
+      options:
+        - server
+        - manual
+        - auto
+        - n/a
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs / LaunchReceipt excerpt
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: OS build, AV software, related server name (no secrets)

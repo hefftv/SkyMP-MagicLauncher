@@ -23,6 +23,15 @@ One launcher install, many Skyrim RP server profiles — without stomping Steam 
 | [build/windows-installer.md](build/windows-installer.md) | Easy Windows installer (Inno Setup) |
 | [build/repo-layout.md](build/repo-layout.md) | Intended source tree |
 | [build/wiki-publish.md](build/wiki-publish.md) | Publish `docs/` → GitHub Wiki |
+| [features/discord-oauth.md](features/discord-oauth.md) | Discord OAuth / play-session planes |
+| [features/nexus-integration.md](features/nexus-integration.md) | Nexus API downloads into ContentStore |
+| [features/mod-store.md](features/mod-store.md) | Packages + profile modlists |
+| [features/mod-sequencer.md](features/mod-sequencer.md) | Apply modlist → RuntimeRoot |
+| [features/load-order.md](features/load-order.md) | Server / manual / auto order |
+| [features/launcher-diff.md](features/launcher-diff.md) | Sense changes between packs/receipts |
+| [features/bug-reporting.md](features/bug-reporting.md) | In-app bug form + redaction |
+
+Repo root also has [LEGAL.md](../LEGAL.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [CHANGELOG.md](../CHANGELOG.md).
 
 ## Quick decisions
 
