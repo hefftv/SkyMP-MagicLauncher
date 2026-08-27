@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "example-offline",
+  "displayName": "Example Offline (template)",
+  "edition": "SE",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 7777,
+    "master": "",
+    "masterKey": null,
+    "serverInfoIgnore": true,
+    "settingsTemplate": "skymp5-client-settings"
+  },
+  "runtime": {
+    "skse": null,
+    "skyrimPlatform": null,
+    "skympClient": null,
+    "gameBuildHint": "1.6.1170"
+  },
+  "content": {
+    "packages": [],
+    "pluginsTxt": null,
+    "loadOrder": []
+  },
+  "launch": {
+    "executable": "skse64_loader.exe",
+    "workingDirectory": ".",
+    "args": []
+  },
+  "updater": {
+    "type": "none",
+    "manifestUrls": [],
+    "notes": ""
+  },
+  "provenance": {
+    "sampleId": null,
+    "sourceArchiveSha256": null,
+    "extractedAt": null,
+    "notes": "Template only — replace with imported ServerProfile from RE pipeline."
+  },
+  "acceptance": {
+    "status": "draft",
+    "gaps": ["No content packages", "Not smoke-tested"]
+  }
+}

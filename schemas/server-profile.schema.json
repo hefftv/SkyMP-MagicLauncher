@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hefftv.local/skymp-magiclauncher/server-profile.schema.json",
+  "title": "SkyMP MagicLauncher ServerProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "displayName", "edition", "server", "runtime", "content", "launch"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Stable profile id (folder name safe)."
+    },
+    "displayName": { "type": "string", "minLength": 1 },
+    "edition": { "type": "string", "enum": ["SE", "AE", "VR", "unknown"] },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port"],
+      "properties": {
+        "host": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "master": {
+          "type": ["string", "null"],
+          "default": "https://gateway.skymp.net"
+        },
+        "masterKey": { "type": ["string", "null"] },
+        "serverInfoIgnore": { "type": "boolean", "default": false },
+        "publicKeys": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": "string" },
+          "description": "Maps to server-public-keys in client settings"
+        },
+        "ignoreLoadOrderMismatch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prefer false for RP parity; softens in-game load-order checks if true"
+        },
+        "offlineProfileId": {
+          "type": ["integer", "null"],
+          "description": "Offline gameData.profileId; mutually exclusive with Discord remote auth"
+        },
+        "settingsTemplate": {
+          "type": "string",
+          "default": "skymp5-client-settings"
+        },
+        "extraSettings": {
+          "type": "object",
+          "description": "Additional keys merged into skymp5-client-settings.txt",
+          "additionalProperties": true
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skse": { "type": ["string", "null"] },
+        "skyrimPlatform": { "type": ["string", "null"] },
+        "skympClient": { "type": ["string", "null"] },
+        "gameBuildHint": {
+          "type": ["string", "null"],
+          "description": "e.g. 1.6.1170"
+        },
+        "artifacts": {
+          "type": "array",
+          "description": "Pinned runtime artifacts (SP, client.js, AddressLib, UI, …)",
+          "items": {
+            "type": "object",
+            "required": ["id", "version"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "version": { "type": "string" },
+              "sha256": { "type": ["string", "null"] },
+              "installRoots": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Paths relative to RuntimeRoot, e.g. Data/SKSE/Plugins"
+              }
+            }
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "root", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "root": { "type": "string" },
+              "kind": {
+                "type": "string",
+                "enum": ["data", "skse", "platform", "ui", "mixed", "other"]
+              }
+            }
+          }
+        },
+        "pluginsTxt": { "type": ["string", "null"] },
+        "loadOrder": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "manifestUrl": {
+          "type": ["string", "null"],
+          "description": "Master API or CDN manifest.json for CRC parity"
+        },
+        "mods": {
+          "type": "array",
+          "description": "Expected plugin identity from server manifest",
+          "items": {
+            "type": "object",
+            "required": ["filename"],
+            "additionalProperties": false,
+            "properties": {
+              "filename": { "type": "string" },
+              "size": { "type": ["integer", "null"] },
+              "crc32": { "type": ["integer", "null"] },
+              "downloadUrl": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "statePaths": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Paths the launcher must isolate when switching profiles",
+      "properties": {
+        "settingsFile": {
+          "type": "string",
+          "default": "Data/Platform/Plugins/skymp5-client-settings.txt"
+        },
+        "authPluginDir": {
+          "type": "string",
+          "default": "Data/Platform/PluginsNoLoad"
+        },
+        "skyrimPlatformIni": {
+          "type": ["string", "null"],
+          "default": "Data/SKSE/Plugins/SkyrimPlatform.ini"
+        }
+      }
+    },
+    "launch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable"],
+      "properties": {
+        "executable": {
+          "type": "string",
+          "default": "skse64_loader.exe"
+        },
+        "workingDirectory": { "type": "string", "default": "." },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "updater": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["none", "http-manifest", "manual"]
+        },
+        "manifestUrls": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sampleId": { "type": ["string", "null"] },
+        "sourceArchiveSha256": { "type": ["string", "null"] },
+        "extractedAt": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["draft", "good-enough", "blocked"]
+        },
+        "gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
