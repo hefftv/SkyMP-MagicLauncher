@@ -1,11 +1,11 @@
-# Build
-build/
-out/
-cmake-build-*/
-install/
-dist/
-installer/payload/**
-!installer/payload/.gitignore
+# Build (repo-root only — do not ignore docs/build/)
+/build/
+/out/
+/cmake-build-*/
+/install/
+/dist/
+/installer/payload/**
+!/installer/payload/.gitignore
 
 # IDE
 .vs/
