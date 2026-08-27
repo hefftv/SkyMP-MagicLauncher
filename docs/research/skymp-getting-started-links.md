@@ -59,6 +59,15 @@ DeepWiki indexes the same CONTRIBUTING / CMake entities (Node 22, Yarn, CMake 3.
 - `master` default gateway vs offline empty master + `profileId`
 - Load-order / CRC verification may be enforced in-game against master manifest
 - SE vs AE Address Library mutual exclusion
+- **hefftv/skymp-C** matches upstream for client install docs + `generate_client_settings.cmake` / skymp5-client CMake (spot-checked)
+
+## Doc drift / contradictions
+
+| Topic | Note |
+|-------|------|
+| DeepWiki vs CONTRIBUTING | DeepWiki cites Node **22** / Clang **20**; CONTRIBUTING historically Node 17 / Clang 15 — trust CONTRIBUTING + Dockerfile for builds |
+| `docs_running_a_server.md` | May say Windows-only while CONTRIBUTING documents Linux server builds |
+| Official “copy into Steam” | Community launchers (Frostfall, Alduinak) isolate — MagicLauncher follows isolation, not Steam stomping |
 
 ## Vs community launchers
 

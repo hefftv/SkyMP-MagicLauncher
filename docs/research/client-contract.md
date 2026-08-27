@@ -104,9 +104,18 @@ Working directory = RuntimeRoot so relative `Data/` resolves.
 8. Master key / private gateway / offline auth  
 9. Sticky `PluginsNoLoad` auth  
 
-## Optional second config
+## Optional second config / auth planes
 
 Some RP stacks also write `skymp_config.json` (Heavy-RP ADR-012). Capture in profile `extraSettings` / provenance notes when found in RE.
+
+**Frostfall Directory-managed** ([frostfall-skymp-launcher.md](frostfall-skymp-launcher.md)):
+
+- Settings: `launchMode: "directory-managed"`, `server-ip`, `server-port`, optional Client Pack fields
+- Auth: `PluginsNoLoad/auth-data-no-load.js` as `//{"session":"<ticket>",...}` — **not** the settings file
+
+**Classic Master API** (Alduinak / `generate_client_settings`): `master`, `server-master-key`, offline `gameData.profileId`.
+
+ServerProfile must declare which auth plane a server uses.
 
 ## State paths MagicLauncher must profile-isolate
 
