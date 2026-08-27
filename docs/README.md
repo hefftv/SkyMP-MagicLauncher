@@ -1,0 +1,28 @@
+# SkyMP MagicLauncher — Documentation
+
+One launcher install, many Skyrim RP server profiles — without stomping Steam Skyrim or reinstalling the game per server.
+
+| Doc | Purpose |
+|-----|---------|
+| [PLAN.md](PLAN.md) | Master product & architecture plan |
+| [TODO.md](TODO.md) | Tracked work items and phases |
+| [architecture/overview.md](architecture/overview.md) | Core concepts: GameRoot, RuntimeRoot, ContentStore, Profile |
+| [architecture/isolation.md](architecture/isolation.md) | Why RuntimeRoot + junctions/hardlinks |
+| [architecture/server-profile.md](architecture/server-profile.md) | ServerProfile contract (launcher ↔ RE pipeline) |
+| [architecture/modules.md](architecture/modules.md) | Code module breakdown (C++ preferred) |
+| [research/skymp-c-monorepo.md](research/skymp-c-monorepo.md) | What [skymp-C](https://github.com/hefftv/skymp-C) actually ships |
+| [research/client-contract.md](research/client-contract.md) | Files, settings, connect path the launcher must manage |
+| [research/community-launchers.md](research/community-launchers.md) | Taxonomy of launchers in the wild |
+| [reverse-engineering/pipeline.md](reverse-engineering/pipeline.md) | Defensive analysis pipeline for owned packages |
+| [reverse-engineering/intake-checklist.md](reverse-engineering/intake-checklist.md) | Questions when dropping ZIPs/EXEs |
+| [build/tech-stack.md](build/tech-stack.md) | C++ vs C# decision (SkyMP-aligned) |
+| [build/windows-installer.md](build/windows-installer.md) | Easy Windows installer (Inno Setup) |
+| [build/repo-layout.md](build/repo-layout.md) | Intended source tree |
+
+## Quick decisions
+
+1. **No official desktop launcher** in the SkyMP monorepo — client is SKSE + SkyrimPlatform + `skymp5-client`.
+2. **Isolation:** pristine Steam `GameRoot` + managed `RuntimeRoot` (not shared `Data/`).
+3. **Implementation lean:** native **C++20 / CMake / vcpkg** core (matches skymp-C); optional thin UI layer.
+4. **Windows packaging:** **Inno Setup** single-file installer from CI artifacts.
+5. **Import path:** RE pipeline → `ServerProfile.json` → Import wizard / CLI.
