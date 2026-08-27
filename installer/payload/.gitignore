@@ -1,0 +1,6 @@
+# Placeholder for CMake Release outputs staged before Inno compile.
+# Example:
+#   cmake --build build --config Release
+#   xcopy /E /Y build\Release\* installer\payload\
+*
+!.gitignore
