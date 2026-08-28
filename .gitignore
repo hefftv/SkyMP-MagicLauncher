@@ -17,7 +17,7 @@ CMakeUserPresets.json
 # vcpkg
 vcpkg_installed/
 
-# Samples / RE quarantine (copyrighted third-party packs)
+# Local import quarantine (owned packs — stay off git)
 samples/
 
 # OS
@@ -25,7 +25,49 @@ Thumbs.db
 Desktop.ini
 *.log
 
-# Secrets
+# Secrets — env & keys
+.env
+.env.*
+!.env.example
+!.env.template
+.envrc
 *.pem
 *.pfx
-.env
+*.p12
+*.pvk
+*.key
+id_rsa
+id_ed25519
+id_ecdsa
+secrets/
+credentials/
+*.secret
+
+# Cloud / package-manager auth (if copied into repo during dev)
+.aws/
+credentials.json
+serviceAccount*.json
+.npmrc
+!/.npmrc.example
+
+# SkyMP client auth & settings (runtime copies — isolate per profile)
+auth-data-no-load.js
+auth-data-no-load
+skymp5-client-settings.txt
+skymp_config.json
+**/PluginsNoLoad/**
+
+# LauncherHome mirrors & bug bundles (tokens in logs)
+bugreports/
+.local/
+LauncherHome/
+RuntimeRoot/
+
+# RE pipeline working dirs (outside gitignored samples/)
+tools/re-pipeline/output/
+tools/re-pipeline/staging/
+tools/re-pipeline/work/
+
+# Signing artifacts
+signing/
+*.sig
